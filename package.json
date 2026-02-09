@@ -1,7 +1,7 @@
 {
-  "name": "frontend",
+  "name": "SpotifyClone",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "./src/app/index.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -9,12 +9,18 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-navigation/native": "^7.1.28",
+    "@react-navigation/stack": "^7.7.1",
     "expo": "~54.0.27",
     "expo-status-bar": "~3.0.9",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-web": "^0.21.0"
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.23.0",
+    "react-native-web": "^0.21.0",
+    "start": "^5.1.0"
   },
   "private": true
 }
