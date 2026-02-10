@@ -15,7 +15,7 @@ export default function CadastrarUsuario() {
   // Estados para os campos do formulário
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
-  const [nome, setNome] = useState(''); // Adicionado campo nome, pois o backend requer
+  const [nome, setNome] = useState(''); 
 
   // Função para cadastrar usuário
   const cadastrarUsuario = async () => {
@@ -40,6 +40,8 @@ export default function CadastrarUsuario() {
         setNome('');
         setEmail('');
         setSenha('');
+        // Redireciona para página inicial
+        openScreen('PaginaInicial');
       } else {
         const errorData = await response.json();
         Alert.alert('Erro', errorData.error || 'Erro ao cadastrar');
@@ -82,7 +84,7 @@ export default function CadastrarUsuario() {
       />
       
       {/* Botão para cadastrar */}
-      <Texto style={styles.button} text='Criar conta' action={() =>cadastrarUsuario} />
+      <Texto style={styles.button} text='Criar conta' action={() => cadastrarUsuario()} />
       
       <StatusBar style="auto" />
     </View>

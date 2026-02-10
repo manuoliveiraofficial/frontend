@@ -14,35 +14,33 @@ export default function EntrarUsuario() {
 
   // Estados para os campos do formulário
   const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
-  const [nome, setNome] = useState(''); // Adicionado campo nome, pois o backend requer
+  const [senha, setSenha] = useState(''); 
 
-  // Função para cadastrar usuário
-  const cadastrarUsuario = async () => {
-    if (!nome || !email || !senha) {
+  // Função para verificar o usuário
+  const entrarUsuario = async () => {
+    if (!email || !senha) {
       Alert.alert('Erro', 'Preencha todos os campos');
       return;
     }
 
     try {
-      const url = "http://localhost:3000/usuarios"; // Alterado para localhost (funciona no Expo web)
+      const url = "http://localhost:3000/usuarios/login";
       const response = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ nome, email, senha }) // Envia dados em JSON
+        body: JSON.stringify({ email, senha })
       });
 
       if (response.ok) {
-        Alert.alert('Sucesso', 'Usuário cadastrado com sucesso!');
-        // Limpa os campos após sucesso
-        setNome('');
-        setEmail('');
-        setSenha('');
+        const usuario = await response.json();
+        Alert.alert('Sucesso', `Bem-vindo, ${usuario.nome}!`);
+        // Redireciona para página inicial
+        openScreen('PaginaInicial');
       } else {
         const errorData = await response.json();
-        Alert.alert('Erro', errorData.error || 'Erro ao cadastrar');
+        Alert.alert('Erro', errorData.error || 'Usuário não encontrado');
       }
     } catch (error) {
       Alert.alert('Erro', 'Erro de conexão');
@@ -55,12 +53,14 @@ export default function EntrarUsuario() {
         <Imagem style={styles.backButton} action={() => openScreen('SegundaPagina')} source={require('../../assets/botao-voltar.png')}></Imagem>
         
       
-      {/* Campo Nome */}
-      <Text style={styles.texto}>E-mail ou nome de usuário</Text>
+      {/* Campo Email */}
+      <Text style={styles.texto}>E-mail</Text>
       <TextInput
         style={styles.input}
-        value={nome}
-        onChangeText={setNome}
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
       />
       
       {/* Campo Senha */}
@@ -73,7 +73,7 @@ export default function EntrarUsuario() {
       />
       
       {/* Botão para cadastrar */}
-      <Texto style={styles.button} text='Entrar' action={() => cadastrarUsuario()} />
+      <Texto style={styles.button} text='Entrar' action={() => entrarUsuario()} />
       
       <StatusBar style="auto" />
     </View>
